@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenidos a/al (Donde sea)</title>
+    <!-- Refresh cada 30 minutos (1800 segundos) -->
+    <meta http-equiv="refresh" content="300">
+    <style>
+        body {
+            margin: 0;
+            padding: 15px 20px 10px 20px;
+            font-family: Arial, sans-serif;
+            background: #000000;
+            color: #f0f0f0;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        
+        header {
+            background: #1a1a1a;
+            padding: 15px 30px;
+            margin-bottom: 20px;
+        }
+        
+        .header-content {
+            display: table;
+            width: 100%;
+        }
+        
+        .header-left, .header-center, .header-right {
+            display: table-cell;
+            vertical-align: middle;
+        }
+        
+        .header-left { width: 30%; }
+        .header-center { width: 40%; text-align: center; }
+        .header-right { width: 30%; text-align: right; }
+        
+        .header-left h2 {
+            font-size: 25px;
+            margin: 0;
+            color: #00b4d8;
+        }
+        
+        .header-left p {
+            font-size: 16px;
+            margin: 6px 0 0 0;
+            color: #cccccc;
+        }
+        
+        .header-center h1 {
+            font-size: 35px;
+            font-weight: bold;
+            margin: 0;
+            color: #ffffff;
+        }
+        
+        .header-right img {
+            max-height: 95px;
+            width: auto;
+        }
+        
+        .main-content {
+            display: table;
+            width: 100%;
+            border-spacing: 30px 0;
+        }
+        
+        .horario-container {
+            border-radius: 25px;
+            display: table-cell;
+            width: 65%;
+            background: #1a1a1a;
+            padding: 20px;
+            vertical-align: top;
+        }
+        
+        /* ==================== PANEL DERECHO ==================== */
+        .info-panel {
+            display: table-cell;
+            width: 35%;
+            background: #1a1a1a;
+            padding: 20px;
+            vertical-align: top;
+        }
+        
+        .horario-container h2 {
+            margin: 0 0 15px 0;
+            font-size: 28px;
+            color: #00b4d8;
+            text-align: center;
+        }
+        
+        #contenedor-tabla {
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 52vh;
+            margin-top: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 22px;
+            line-height: 1.4;
+        }
+        
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #333333;
+            vertical-align: top;
+        }
+        
+        th {
+            background: #00b4d8;
+            color: #000000;
+            font-weight: bold;
+        }
+        
+        td:first-child {
+            font-weight: bold;
+            color: #a0d8ff;
+            background: #222222;
+            width: 260px;
+        }
+        
+        td {
+            white-space: pre-line;
+        }
+        
+        /* Panel de la imagen */
+        /* Contenedor principal de la imagen + información inferior */
+        .imagen-interesante {
+            width: 100%;
+            background: #111111;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 560px;                    /* Altura total del panel */
+        }
+
+        .imagen-interesante .imagen-container {
+            flex: 1;                          /* Ocupa todo el espacio disponible */
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Franja inferior con texto */
+        .info-inferior {
+            background: #1f1f1f;              /* Fondo ligeramente diferente */
+            padding: 18px 15px 15px 15px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .info-inferior .ciudad {
+            font-size: 22px;
+            font-weight: bold;
+            color: #00b4d8;
+            margin: 0 0 8px 0;
+        }
+
+        .info-inferior .temperatura {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4ade80;
+            margin: 0;
+        }
+
+        .imagen-interesante img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+        
+        #mensaje {
+            margin: 22px 0 0 0;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            padding-bottom: 8px;
+        }
+        
+        .success { color: #4ade80; }
+        .error { color: #ff6b6b; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <h2>2º TRIMESTRE</h2>
+                <p>Marzo 2026</p>
+            </div>
+            <div class="header-center">
+                <h1>Bienvenidos al CPR</h1>
+            </div>
+            <div class="header-right">
+                <img src="logo-cpr.png" alt="Logo CPR">
+            </div>
+        </div>
+    </header>
+    
+    <div class="main-content">
+        <div class="horario-container">
+            <h2 id="titulo-horario">Horario de Hoy</h2>
+            <div id="contenedor-tabla"></div>
+        </div>
+        
+        <div class="info-panel">
+            <div class="imagen-interesante">
+                <div class="imagen-container">
+                    <img id="imagen-random" src="" alt="Imagen del día">
+                </div>
+                <div class="info-inferior">
+                    <div class="ciudad">Alguna Ciudad</div>
+                    <div class="temperatura" id="temperatura">Cargando temperatura...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="mensaje">Cargando datos...</div>
+    
+    <audio id="musica-fondo" autoplay loop>
+        <source src="musica/musica-fondo.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        var SPREADSHEET_ID = ''; //Aquí va el ID de la hoja de cálculo que actuará como base de datos.
+        var API_KEY = ''; //Aquío va la ID de la key de la API
+	// config de las imgs
+        var CARPETA_IMAGENES = 'imagenes';
+        var PREFIJO = 'IMG_';
+        var EXTENSION = '.jpg';
+        var NUMERO_MAXIMO_IMAGENES = 3;
+        var SEPARADOR = ' | ';
+
+        function getNombrePestana() {
+            var dias = {1: "Lunes", 2: "Martes", 3: "Miércoles", 4: "Jueves", 5: "Viernes"};
+            var dia = new Date().getDay();
+            return dias[dia] || null;
+        }
+
+        function cargarImagenAleatoria() {
+            var random = Math.floor(Math.random() * NUMERO_MAXIMO_IMAGENES) + 1;
+            var urlImagen = CARPETA_IMAGENES + '/' + PREFIJO + random + EXTENSION;
+            document.getElementById('imagen-random').src = urlImagen;
+        }
+
+        function cargarDatos() {
+            var mensaje = document.getElementById('mensaje');
+            var contenedor = document.getElementById('contenedor-tabla');
+            var titulo = document.getElementById('titulo-horario');
+            
+            mensaje.innerHTML = 'Cargando datos...';
+            mensaje.className = '';
+            
+            var nombrePestana = getNombrePestana();
+            
+            if (!nombrePestana) {
+                titulo.textContent = '🛑 Fin de semana';
+                contenedor.innerHTML = '<p style="color:#4ade80; text-align:center; padding:80px 20px; font-size:32px;">¡Disfruta del descanso!<br>No hay formaciones programadas hoy.</p>';
+                mensaje.innerHTML = '✅ Hoy es fin de semana';
+                mensaje.className = 'success';
+                return;
+            }
+            
+            titulo.textContent = 'Horario de Hoy - ' + nombrePestana;
+            
+            var url = 'https://sheets.googleapis.com/v4/spreadsheets/' + SPREADSHEET_ID + '/values/' + nombrePestana + '?key=' + API_KEY;
+            
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.onload = function() {
+                if (xhr.status !== 200) {
+                    mensaje.innerHTML = '❌ No se encontró la pestaña "' + nombrePestana + '"';
+                    mensaje.className = 'error';
+                    return;
+                }
+                
+                var data = JSON.parse(xhr.responseText);
+                var rows = data.values || [];
+                
+                if (rows.length === 0) {
+                    contenedor.innerHTML = '<p style="color:#ff6b6b; text-align:center; padding:60px 20px; font-size:28px;">La hoja está vacía.</p>';
+                    return;
+                }
+                
+                var html = '<table><thead><tr>';
+                for (var i = 0; i < rows[0].length; i++) {
+                    html += '<th>' + (rows[0][i] || '') + '</th>';
+                }
+                html += '</tr></thead><tbody>';
+                
+                for (var i = 1; i < rows.length; i++) {
+                    html += '<tr>';
+                    for (var j = 0; j < rows[i].length; j++) {
+                        var texto = (rows[i][j] || '').toString();
+                        texto = texto.split(SEPARADOR.trim()).join('<br>');
+                        html += '<td>' + texto + '</td>';
+                    }
+                    html += '</tr>';
+                }
+                html += '</tbody></table>';
+                
+                contenedor.innerHTML = html;
+                mensaje.innerHTML = 'Actualizado a las: ' + new Date().toLocaleTimeString('es-ES') + ' (' + nombrePestana + ')';
+                mensaje.className = 'success';
+            };
+            
+            xhr.onerror = function() {
+                mensaje.innerHTML = '❌ Error de conexión con Google Sheets';
+                mensaje.className = 'error';
+            };
+            
+            xhr.send();
+        }
+
+        window.onload = function() {
+            cargarDatos();
+            cargarImagenAleatoria();
+            document.getElementById('musica-fondo').volume = 0.25;
+        };
+    </script>
+</body>
+</html>
